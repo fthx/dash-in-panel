@@ -12,6 +12,8 @@ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
 
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 
+import { WindowPreviewMenu, getPreviewWindows } from './windowPreview.js';
+
 
 const INACTIVE_WORKSPACE_DOT_OPACITY = 168;
 
@@ -26,6 +28,9 @@ const DashPanel = GObject.registerClass(
 
             this.iconSize = this._settings.get_int('icon-size');
             this._setShowAppsButton();
+
+            if (this._settings.get_boolean('show-preview'))
+                this._previewMenu = new WindowPreviewMenu(this._settings);
 
             this._box.connectObject('child-added', (actor, item) => this._setStyle(item), this);
             global.display.connectObject(
@@ -79,6 +84,9 @@ const DashPanel = GObject.registerClass(
                     });
                 }, this);
 
+            if (this._previewMenu)
+                this._setPreview(item);
+
             if (this._settings.get_boolean('click-changed'))
                 item.child.activate = (button) => this._onClicked(button, item);
 
@@ -86,6 +94,25 @@ const DashPanel = GObject.registerClass(
                 this._setVisible(item);
                 item.child.app?.connectObject('notify::state', () => this._setVisible(item), this);
             }
+        }
+
+        _setPreview(item) {
+            item.child.connectObject(
+                'notify::hover', () => this._previewMenu.syncHover(item),
+                'sync-tooltip', () => this._previewMenu.syncHover(item),
+                'clicked', () => this._previewMenu.close(),
+                'menu-state-changed', (appIcon, opened) => {
+                    if (opened)
+                        this._previewMenu.close();
+                },
+                this);
+
+            // Window previews replace the app label for apps with windows
+            let showLabel = item.showLabel.bind(item);
+            item.showLabel = () => {
+                if (!getPreviewWindows(item.child.app).length)
+                    showLabel();
+            };
         }
 
         _setShowAppsButton() {
@@ -244,6 +271,9 @@ const DashPanel = GObject.registerClass(
                 GLib.Source.remove(this._timeoutLabel);
                 this._timeoutLabel = null;
             }
+
+            this._previewMenu?.destroy();
+            this._previewMenu = null;
 
             global.display.disconnectObject(this);
             global.workspace_manager.disconnectObject(this);

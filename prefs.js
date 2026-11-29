@@ -79,6 +79,13 @@ export default class PowerProfilePreferences extends ExtensionPreferences {
         groupPanel.add(showLabel);
         window._settings.bind('show-label', showLabel, 'active', Gio.SettingsBindFlags.DEFAULT);
 
+        const showPreview = new Adw.SwitchRow({
+            title: 'Show window previews on hover',
+            subtitle: 'Replaces the app label for apps with open windows',
+        });
+        groupPanel.add(showPreview);
+        window._settings.bind('show-preview', showPreview, 'active', Gio.SettingsBindFlags.DEFAULT);
+
         const scrollPanel = new Adw.SwitchRow({
             title: 'Scroll on panel to change workspace',
         });
@@ -137,6 +144,20 @@ export default class PowerProfilePreferences extends ExtensionPreferences {
         });
         groupStyle.add(panelHeight);
         window._settings.bind('panel-height', panelHeight, 'value', Gio.SettingsBindFlags.DEFAULT);
+
+        const adjustmentPreviewSize = new Gtk.Adjustment({
+            lower: 60,
+            upper: 400,
+            step_increment: 10,
+        });
+
+        const previewSize = new Adw.SpinRow({
+            title: 'Window preview height',
+            subtitle: 'Default: 120px\nVisible size will be changed according to the scale factor',
+            adjustment: adjustmentPreviewSize
+        });
+        groupStyle.add(previewSize);
+        window._settings.bind('preview-size', previewSize, 'value', Gio.SettingsBindFlags.DEFAULT);
 
         const adjustmentIconSize = new Gtk.Adjustment({
             lower: 12,

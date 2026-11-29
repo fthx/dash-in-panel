@@ -36,6 +36,40 @@
   box-shadow: 0 0 0 st-transparentize(red, 0.3);
 }
 
+.dash-in-panel-preview-menu {
+  margin: 0;
+  padding: 6px;
+  spacing: 6px;
+}
+
+.dash-in-panel-preview {
+  padding: 6px;
+  border-radius: 8px;
+  transition-duration: 150ms;
+}
+
+.dash-in-panel-preview:hover {
+  background-color: rgba(142, 142, 142, 0.25);
+}
+
+.dash-in-panel-preview-header {
+  margin-bottom: 6px;
+  spacing: 6px;
+}
+
+.dash-in-panel-preview-title {
+  font-size: 0.9em;
+}
+
+.dash-in-panel-preview-close {
+  padding: 3px;
+  border-radius: 99px;
+}
+
+.dash-in-panel-preview-close:hover {
+  background-color: rgba(142, 142, 142, 0.5);
+}
+
 .dash-in-panel-separator {
   margin-right: 8px;
   margin-left: 8px;

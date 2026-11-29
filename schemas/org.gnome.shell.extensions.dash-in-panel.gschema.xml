@@ -33,6 +33,11 @@
         <summary>Show app label on hover</summary>
     </key>
 
+    <key type="b" name="show-preview">
+        <default>true</default>
+        <summary>Show window previews on hover</summary>
+    </key>
+
     <key type="b" name="show-running">
         <default>false</default>
         <summary>Show only running apps</summary>
@@ -76,6 +81,11 @@
     <key type="i" name="panel-height">
         <default>32</default>
         <summary>Top panel height</summary>
+    </key>
+
+    <key type="i" name="preview-size">
+        <default>120</default>
+        <summary>Window preview height</summary>
     </key>
 
     <key type="i" name="icon-size">
